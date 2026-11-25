@@ -1,80 +1,86 @@
 package gui;
 
-import javax.swing.JPanel;
-import javax.swing.Timer;
+import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
-public class GameTela extends JPanel implements ActionListener, KeyListener {
+public class GameTela extends JPanel {
 
-    // estado do objeto
-    private int x = 100, y = 100;
-    private final int tamanho = 40;
-    private final int velocidade = 5;
-    private boolean cima, baixo, esquerda, direita;
+    private static final int LARGURA = 600, ALTURA = 700;
+    private final Nave nave;
+    private final Timer timer;
+    private boolean atirando = false;
 
-    // loop do jogo: chama actionPerformed a cada 16 ms (~60 FPS)
-    private final Timer timer = new Timer(16, this);
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        Graphics2D g2 = (Graphics2D) g;
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);
+        if (nave.estaViva()) {
+            nave.desenhar(g2);
+        } else {
+            g2.setColor(Color.RED);
+            g2.setFont(new Font("Arial", Font.BOLD, 40));
+            g2.drawString("GAME OVER", LARGURA / 2 - 120, ALTURA / 2);
+        }
+        nave.desenharVidas(g2);
+    }
+    
 
     public GameTela() {
-        setPreferredSize(new Dimension(800, 500));
-        setBackground(Color.DARK_GRAY);
-        setFocusable(true);      // necessário para receber o teclado
-        addKeyListener(this);
+        setPreferredSize(new Dimension(LARGURA, ALTURA));
+        setBackground(Color.BLACK);
+        setFocusable(true);
+
+        nave = new Nave(LARGURA / 2 - 20, ALTURA - 80);
+
+        addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                switch (e.getKeyCode()) {
+                    case KeyEvent.VK_LEFT:  nave.setMovendoEsquerda(true); break;
+                    case KeyEvent.VK_RIGHT: nave.setMovendoDireita(true);  break;
+                    case KeyEvent.VK_SPACE: atirando = true;               break;
+                }
+            }
+
+            @Override
+            public void keyReleased(KeyEvent e) {
+                switch (e.getKeyCode()) {
+                    case KeyEvent.VK_LEFT:  nave.setMovendoEsquerda(false); break;
+                    case KeyEvent.VK_RIGHT: nave.setMovendoDireita(false);  break;
+                    case KeyEvent.VK_SPACE: atirando = false;               break;
+                }
+            }
+        });
+
+        timer = new Timer(16, e -> {
+            if (nave.estaViva()) {
+                if (atirando) nave.atirar();
+                nave.atualizar(getWidth());
+            }
+            repaint();
+        });
+        timer.start();
     }
 
     public void iniciar() {
+
+        requestFocusInWindow();
         timer.start();
-        requestFocusInWindow();  // pede o foco do teclado
+        
     }
 
-    public void parar() {
-        timer.stop();
-        cima = baixo = esquerda = direita = false;
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Nave Espacial");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.add(new GameTela());
+            frame.pack();
+            frame.setResizable(false);
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
+        });
     }
-
-    // chamado a cada tick do Timer
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        if (cima) y -= velocidade;
-        if (baixo) y += velocidade;
-        if (esquerda) x -= velocidade;
-        if (direita) x += velocidade;
-
-        // não deixa sair da tela
-        x = Math.max(0, Math.min(getWidth() - tamanho, x));
-        y = Math.max(0, Math.min(getHeight() - tamanho, y));
-
-        repaint();
-    }
-
-    // desenha o objeto
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);   // limpa a tela com a cor de fundo
-        g.setColor(Color.GREEN);
-        g.fillRect(x, y, tamanho, tamanho);
-    }
-
-    @Override
-    public void keyPressed(KeyEvent e) {
-        switch (e.getKeyCode()) {
-            case KeyEvent.VK_UP, KeyEvent.VK_W -> cima = true;
-            case KeyEvent.VK_DOWN, KeyEvent.VK_S -> baixo = true;
-            case KeyEvent.VK_LEFT, KeyEvent.VK_A -> esquerda = true;
-            case KeyEvent.VK_RIGHT, KeyEvent.VK_D -> direita = true;
-        }
-    }
-
-    @Override
-    public void keyReleased(KeyEvent e) {
-        switch (e.getKeyCode()) {
-            case KeyEvent.VK_UP, KeyEvent.VK_W -> cima = false;
-            case KeyEvent.VK_DOWN, KeyEvent.VK_S -> baixo = false;
-            case KeyEvent.VK_LEFT, KeyEvent.VK_A -> esquerda = false;
-            case KeyEvent.VK_RIGHT, KeyEvent.VK_D -> direita = false;
-        }
-    }
-
-    @Override public void keyTyped(KeyEvent e) {}
+    
 }
