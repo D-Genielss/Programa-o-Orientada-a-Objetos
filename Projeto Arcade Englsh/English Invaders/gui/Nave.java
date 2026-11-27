@@ -99,5 +99,9 @@ public class Nave {
     public java.awt.Rectangle getBounds() {
         return new Rectangle(x, y, largura, altura);
     }
+
+    public List<tiro> getTiros() {
+        return tiros;
+    }
     
 }

@@ -85,5 +85,10 @@ public class Words {
         {
             return "Normal";
         }
+
+        public boolean exigeTraducao() {
+            return categoria == null || !categoria.equalsIgnoreCase("fruta");
+        }
+
     //Fim dos metodos   
 }

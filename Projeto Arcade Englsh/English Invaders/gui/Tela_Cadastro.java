@@ -9,22 +9,6 @@ import logica.Words;
 import java.awt.*;
 import java.io.InputStream;
 
-/**
- * Painel "Cadastrar Palavras" com visual neon espacial.
- * Feito para ser usado como uma "carta" do CardLayout.
- *
- * Uso:
- *   TelaCadastro cadastrar_palavras = new TelaCadastro(() -> cards.show(root, "Menu"));
- *   root.add(cadastrar_palavras, "Cadastrar Palavras");
- *
- * Depende das suas classes: Words (recebe_word, getListaPalavras) e Arquivo (salvar).
- *
- * Arquivos opcionais (se nao existirem, usa um visual alternativo):
- *   /img/fundo.png
- *   /img/gato.png
- *   /fonts/Silkscreen-Regular.ttf
- *   /fonts/SairaCondensed-Italic.ttf
- */
 public class Tela_Cadastro extends PainelFundo {
 
     static final Color VERDE = new Color(124, 252, 60);   // texto
@@ -37,10 +21,6 @@ public class Tela_Cadastro extends PainelFundo {
     private final CampoNeon traducao;
     private final CampoNeon categoria;
 
-    /**
-     * @param aoVoltar o que acontece ao clicar em Voltar,
-     *                 ex.: () -> cards.show(root, "Menu")
-     */
     public Tela_Cadastro(Runnable aoVoltar) {
         setPreferredSize(new Dimension(LARGURA, ALTURA));
 

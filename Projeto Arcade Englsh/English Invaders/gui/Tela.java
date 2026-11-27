@@ -89,9 +89,11 @@ public class Tela extends JFrame {
             cadastrar_palavras.add(enviar_word);
 
             enviar_word.addActionListener(e -> {
-            Words novaPalavra = new Words();
-            novaPalavra.recebe_word(palavra.getText(), traducao.getText(), categoria.getText());
-            Arquivo.salvar(novaPalavra.getListaPalavras());    
+                
+                java.util.ArrayList<Words> lista = Arquivo.carregar();
+                lista.add(new Words(palavra.getText(), traducao.getText(), categoria.getText()));
+                Arquivo.salvar(lista); 
+
             });
 
         //Clear

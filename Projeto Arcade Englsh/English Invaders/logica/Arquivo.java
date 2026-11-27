@@ -14,7 +14,7 @@ public class Arquivo {
     public static void salvar(ArrayList<Words> lista) {
         try (PrintWriter pw = new PrintWriter(new FileWriter(NOME))) {
             for (Words w : lista) {
-                pw.println(w.getPalavra() + ";" + w.getTraducao() + ";" + w.getCategoria() + ";" + w.getTipo());
+                pw.println(w.getPalavra() + ";" + w.getTraducao() + ";" + w.getCategoria());
             }
             System.out.println("Palavras salvas com sucesso!" + lista.size() + " palavras salvas.");
             
@@ -36,13 +36,7 @@ public class Arquivo {
             while ((linha = br.readLine()) != null) {
                 String[] partes = linha.split(";");
                 if (partes.length >= 3) {
-                    Words w;
-                    if (partes.length >= 4 && partes[3].equalsIgnoreCase("Amiga")) {
-                        w = new PalavraAmiga(partes[0], partes[1], partes[2]);
-                    } else {
-                        w = new PalavraInimiga(partes[0], partes[1], partes[2]);
-                    }
-                    lista.add(w);
+                    lista.add(new Words(partes[0].trim(), partes[1].trim(), partes[2].trim()));
                 }
             }
         } catch (IOException e) {
