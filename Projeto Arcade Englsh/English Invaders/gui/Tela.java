@@ -70,32 +70,6 @@ public class Tela extends JFrame {
             Tela_Cadastro cadastrar_palavras = new Tela_Cadastro(() -> cards.show(root, "Menu"));
             root.add(cadastrar_palavras, "Cadastrar Palavras"); 
 
-            cadastrar_palavras.add(criarVoltar("Menu"));
-        
-            cadastrar_palavras.setPreferredSize(new Dimension(800, 500));
-            cadastrar_palavras.setBackground(Color.DARK_GRAY);
-            
-            JTextField palavra = new JTextField(20);
-            JTextField traducao = new JTextField(20);
-            JTextField categoria = new JTextField(20);
-            JButton enviar_word = new JButton("Enviar");
-
-            cadastrar_palavras.add(new JLabel("Word:"));
-            cadastrar_palavras.add(palavra);
-            cadastrar_palavras.add(new JLabel("Tradução:"));
-            cadastrar_palavras.add(traducao);
-            cadastrar_palavras.add(new JLabel("Categoria:"));
-            cadastrar_palavras.add(categoria);
-            cadastrar_palavras.add(enviar_word);
-
-            enviar_word.addActionListener(e -> {
-                
-                java.util.ArrayList<Words> lista = Arquivo.carregar();
-                lista.add(new Words(palavra.getText(), traducao.getText(), categoria.getText()));
-                Arquivo.salvar(lista); 
-
-            });
-
         //Clear
         JButton botao_clear = new JButton("Clear");
         menu.add(botao_clear);

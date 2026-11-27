@@ -118,8 +118,10 @@ public class GameTela extends JPanel {
             Enemy e = enemies.get(i);
             e.update();
             if (e.isOffScreen(getHeight())) {
+                if (!e.getWords().exigeTraducao()) {
+                    nave.perderVida();
+                }
                 enemies.remove(i);
-                nave.perderVida();
             }
         }
     }

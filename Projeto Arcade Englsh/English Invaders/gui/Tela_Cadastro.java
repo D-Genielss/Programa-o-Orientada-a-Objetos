@@ -77,9 +77,11 @@ public class Tela_Cadastro extends PainelFundo {
                 return;
             }
 
-            Words novaPalavra = new Words();
-            novaPalavra.recebe_word(palavra.getText(), traducao.getText(), categoria.getText());
-            Arquivo.salvar(novaPalavra.getListaPalavras());
+            java.util.ArrayList<Words> lista = Arquivo.carregar();
+            lista.add(new Words(palavra.getText().trim(),
+                                traducao.getText().trim(),
+                                categoria.getText().trim()));
+            Arquivo.salvar(lista);
 
             limparCampos();
             palavra.requestFocus();

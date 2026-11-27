@@ -1,1 +1,12 @@
-grape;uva;fruta;Normal
+bone;osso;corpo
+grape;uva;fruta
+apple;maça;fruta
+dick;penis;corpo
+pineapple;abacaxi;fruta
+finger;dedo;corpo
+cat;gato;animais
+banana;banana;fruta
+avocado;abacate;fruta
+strawberry;morango;fruta
+blueberry;mertilo;fruta
+orange;laranja;fruta
